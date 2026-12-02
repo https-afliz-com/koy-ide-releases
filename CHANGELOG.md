@@ -3,6 +3,14 @@
 What changed in the app in each release of KOY IDE 2. Download a version from its [release page](https://github.com/https-afliz-com/koy-ide-releases/releases);
 the app shows the full notes in **Help → What's New**.
 
+## [2.8.2] - 2026-12-02
+
+### Fixed
+
+- **A task no longer moves to a model key you pay for when Afliz AI Router can't answer** — before, when the router's allowance ran out, KOY carried a task on with the next model it could use, a paid DeepSeek or OpenAI key too, even a task you had…
+- **When a task moves to another model, the task says so** — from which model to which and why, marked when the new one is billed per token on your key, on the task and in its activity log
+- **A new task starts on Afliz AI Router, not on a model key you pay for** — while Afliz AI Router is your AI (Connections), a task you didn't choose a model for starts on the router, your organization's models or a local model, even…
+
 ## [2.8.1] - 2026-11-18
 
 ### Added
@@ -487,6 +495,7 @@ the app shows the full notes in **Help → What's New**.
 - Chat sessions in Auto routing, `/` commands and `@` file mentions; mail through the OS mail app
 - GitHub sign-in in the default browser, organization repositories, clone and connect existing repositories
 
+[2.8.2]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.8.2
 [2.8.1]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.8.1
 [2.8.0]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.8.0
 [2.7.0]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.7.0
