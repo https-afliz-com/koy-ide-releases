@@ -64,6 +64,7 @@ const tasks = await koy.waitForTasks(ids, {
 | `tasks({ status, agent, q })` · `task(id)` | List (status: `active`, `review`, `done`, `failed`, `drafted`) · one task |
 | `waitForTasks(ids, { approve, approveFailing, onStatus, timeoutMs })` | Wait for tasks, the plan steps after them and their retries |
 | `approve(id, { approveFailing })` · `cancel(id)` | Apply & commit a task's change (refused when its tests failed, unless `approveFailing`) · cancel |
+| `runMcpCall(id, callId)` · `declineMcpCall(id, callId)` | Decide on an MCP call the agent proposed (`task.mcpCalls`). `approve` never does: `waitForTasks` returns while one waits |
 | `troubleshoot()` · `troubleshoot(42)` · `troubleshoot('security')` | Scan the project · fix GitHub issue #42 · handle vulnerabilities → a loop run |
 | `waitForLoop(id, { approve })` | Wait for a troubleshoot run |
 | `improve({ autoMerge, github })` · `scan({ security, perf })` | KOY's product team (KOY Pro) · the full scan (checks, security, performance) |
