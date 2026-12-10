@@ -3,6 +3,37 @@
 What changed in the app in each release of KOY IDE 2. Download a version from its [release page](https://github.com/https-afliz-com/koy-ide-releases/releases);
 the app shows the full notes in **Help → What's New**.
 
+## [2.9.0] - 2026-12-09
+
+### Added
+
+- **Privacy mode** — Settings → Privacy, or the lock in the status bar: local models only
+- **MLX on Macs with Apple silicon** — Connections → Model keys → Local LLM → *Add MLX* runs models with Apple's `mlx-lm` server (`http://127.0.0.1:8080/v1`)
+- **llama.cpp** — its `llama-server` works as a Custom OpenAI-compatible provider (`http://127.0.0.1:8080/v1`)
+- **Cost meter** — in the status bar: what agent tasks' model calls cost this session and this month, in US dollars and approximately in đồng
+- **Why this model** — when KOY AI Router picks a model, the reply, the chat's status line and the task log say why in one line ("Picked qwen2.5-coder:7b: simple task, best fit of…
+- **Bigger models on free GPU notebooks** — a guide to running models on Kaggle and Google Colab (which sizes fit, the kinds of limits, how to connect KOY), from Settings → This computer, the hardware…
+- **Weekly GitHub report** — (`/report github`)
+- **The GitHub Agent reads more** — open and stale pull requests, and code scanning and secret scanning alerts (never the secret itself)
+- **Read, Ask or Off for every MCP tool** — (Settings → MCP servers → Show tools)
+
+### Fixed
+
+- **The desk with KOY's GitHub App** — a new KOY GitHub App asks for Organization projects and Pull requests (read and write), so the desk can read and move the board's items and merge or close…
+- **When KOY Pro ends, you keep the Free plan** — A licence that ran out offline used to count as signed out, so even the Business Analyst, the GitHub Agent and the extra project folder stopped
+- **You're told once, and why, when KOY Pro ends** — on the licence's date while offline (checked each hour), or when you cancel
+- **Sub-agents you switched on with KOY Pro show as locked once it ends** — instead of looking ready and refusing tasks
+- **A clock set back doesn't keep an old licence valid** — KOY Pro then waits until KOY can check your plan online
+- Your account counts this computer once on **Devices & licences**, however often you sign in, update or reinstall, and together with KOY Agents on it:…
+- An MCP call over HTTP that the server refused (a 4xx answer such as 404) now says **failed**, not **result unknown**: it didn't happen
+- Settings → MCP servers: a tool can go back to **As the server says**, which also shows what the server says (Read or Ask)
+
+### Security
+
+- **Agents no longer change things through MCP servers without you** — before, an agent could call any tool of a server it was allowed to use, at once
+- A task's `access.mcpTools` list is enforced (it was saved but not checked), and a retry keeps it
+- **An MCP server can't make a tool run unasked by its own word** — a server's read-only label decides a tool's setting only the first time KOY lists it
+
 ## [2.8.2] - 2026-12-02
 
 ### Fixed
@@ -495,6 +526,7 @@ the app shows the full notes in **Help → What's New**.
 - Chat sessions in Auto routing, `/` commands and `@` file mentions; mail through the OS mail app
 - GitHub sign-in in the default browser, organization repositories, clone and connect existing repositories
 
+[2.9.0]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.9.0
 [2.8.2]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.8.2
 [2.8.1]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.8.1
 [2.8.0]: https://github.com/https-afliz-com/koy-ide-releases/releases/tag/v2.8.0
