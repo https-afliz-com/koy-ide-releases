@@ -94,6 +94,7 @@ encrypted in the data folder and never shown again.
 - Agents never push or merge, and work only in folders you trusted (`--trust`).
 - `--approve` applies changes without asking you — use it only on throwaway checkouts (CI); otherwise review with
   `afliz show` and approve with `afliz approve`.
+- Neither runs the MCP calls an agent proposed: decide on those in KOY IDE 2 (Tasks) or with the SDK (`runMcpCall`).
 - `afliz serve`: set a long random `KOY_TOKEN`, bind to localhost or put it behind TLS.
 
 ## Production build vs development build
